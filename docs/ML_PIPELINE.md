@@ -36,7 +36,7 @@ Returns the top 5 words pushing toward the predicted class. Explanations take a 
 `get_model()` loads the model once. `predict_news(text, explain=True)` returns:
 label (REAL/FAKE), confidence, probabilities, top_tokens, token_weights, method ("lime").
 Set the MODEL_PATH environment variable to the model folder.
-Model download: <PASTE DRIVE LINK HERE>
+Model download: https://drive.google.com/drive/folders/1zim0Fk09UAMfeRSsDj8zKJQZHfCsxibw?usp=sharing
 
 ## Limitations
 - External check on 17 hand-written examples outside the dataset: 13/17 correct (76%). All 9 real examples were correct,
