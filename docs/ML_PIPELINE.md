@@ -47,3 +47,11 @@ Model download: https://drive.google.com/drive/folders/1zim0Fk09UAMfeRSsDj8zKJQZ
 - Inputs are truncated to the first 256 tokens.
 - The training data is mostly political news from around 2016-2018.
 - Treat results as decision support and verify important claims with authoritative sources.
+- Leakage check: no exact duplicate articles exist between train and test, and only 0.8% of test articles have
+  near-duplicates in the training set. The dataset does contain a small source shortcut: 24.9% of real training
+  articles end with a "- The New York Times" or "- Breitbart" tag, against 3.7% of fake articles. Removing these tags
+  lowered accuracy on a 1,500-article test sample from 99.3% to 97.8%. A simple TF-IDF + logistic regression baseline
+  reaches 94.95%, so the dataset is largely separable by vocabulary and style. The 99.2% is a valid in-distribution
+  score, but it overstates real-world performance.
+- Training note: validation loss rose slightly in epoch 3 (0.031 to 0.042) while accuracy stayed flat, so 2 epochs
+  would have been enough.
