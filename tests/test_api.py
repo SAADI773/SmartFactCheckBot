@@ -24,7 +24,10 @@ def test_prediction():
     response = client.post(
         "/predict",
         json={
-            "text": "Scientists have announced a new technology for generating electricity."
+            "text": (
+                "Scientists have announced a new technology "
+                "for generating electricity."
+            )
         }
     )
 
@@ -33,9 +36,10 @@ def test_prediction():
     data = response.json()
 
     assert data["prediction"] in ["REAL", "FAKE"]
-    assert isinstance(data["confidence"], (int, float))
-    assert "explanation" in data
-    assert "influential_tokens" in data
+    assert 0 <= data["confidence"] <= 100
+    assert isinstance(data["explanation"], str)
+    assert isinstance(data["influential_tokens"], list)
+    assert data["explainability_method"] == "LIME"
 
 
 def test_short_text_validation():

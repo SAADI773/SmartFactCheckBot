@@ -7,3 +7,8 @@ python-dotenv
 pydantic
 httpx
 pytest
+
+# Machine Learning
+torch
+transformers
+lime
