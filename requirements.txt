@@ -12,3 +12,8 @@ pytest
 torch
 transformers
 lime
+
+sqlalchemy
+pwdlib[argon2]
+
+itsdangerous

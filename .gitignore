@@ -33,3 +33,6 @@ Thumbs.db
 *.log
 # Trained ML models
 models/
+
+# Local database
+*.db

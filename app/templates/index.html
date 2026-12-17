@@ -1,116 +1,331 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SmartFactCheckBot | AI News Analyzer</title>
+    <meta name="theme-color" content="#080b18">
+    <meta name="description" content="SmartFactCheckBot - AI-powered news classification and analysis.">
+
+    <title>SmartFactCheckBot | AI News Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <!-- STARTER LOADER -->
+    <div id="starterLoader" class="starter-loader">
+        <div class="loader-brand">SFB<span>.</span></div>
+        <div class="starter-spinner"></div>
+        <h2>SmartFactCheckBot</h2>
+        <p>Initializing Intelligence Engine...</p>
+    </div>
 
-        <header>
-            <div class="logo">SFB<span>.</span></div>
-            <h1>SmartFactCheckBot</h1>
-            <p>AI-Powered News Intelligence & Classification</p>
-            <div class="status">
-                <span class="status-dot"></span>
-                AI SYSTEM ONLINE
-            </div>
-        </header>
+    <!-- MAIN APPLICATION -->
+    <div class="app-shell">
 
-        <main class="card">
+        <!-- NAVIGATION -->
+        <nav class="navbar">
 
-            <div class="section-heading">
-                <span class="eyebrow">INTELLIGENCE ENGINE / 01</span>
-                <h2>Analyze News</h2>
-                <p>Enter a news article to analyze its classification.</p>
-            </div>
+            <a href="/" class="brand">
+                <div class="brand-icon">SFB<span>.</span></div>
+                <span>SmartFactCheckBot</span>
+            </a>
 
-            <textarea
-                id="newsText"
-                placeholder="Paste your news article here..."
-            ></textarea>
+            <div class="nav-actions">
 
-            <div class="input-footer">
-                <span>Minimum 20 characters</span>
-                <span id="charCount">0 characters</span>
-            </div>
+                <button id="themeToggle" class="icon-button" type="button"
+                    aria-label="Toggle light and dark mode" title="Change theme">
+                    <span id="themeIcon">☀</span>
+                </button>
 
-            <button id="checkButton">
-                <span>Analyze News</span>
-                <span class="button-arrow">→</span>
-            </button>
+                <div class="mode-wrapper">
+                    <button id="modeButton" class="mode-button" type="button">
+                        <span>◈</span> Appearance
+                    </button>
 
-            <div id="loading" class="hidden loading-box">
-                <div class="loader"></div>
-                <p>Analyzing news patterns...</p>
-                <span>AI ENGINE PROCESSING</span>
-            </div>
-
-            <section id="result" class="hidden result-panel">
-
-                <div class="result-header">
-                    <div>
-                        <span class="eyebrow">ANALYSIS COMPLETE</span>
-                        <h2>Prediction Report</h2>
-                    </div>
-                    <span class="report-icon">✦</span>
-                </div>
-
-                <div class="prediction-box">
-                    <div>
-                        <span class="eyebrow">CLASSIFICATION</span>
-                        <h3 id="prediction" class="prediction-value">--</h3>
-                    </div>
-                    <div class="result-symbol">◈</div>
-                </div>
-
-                <div class="confidence-section">
-                    <div class="confidence-heading">
-                        <span>Model Confidence</span>
-                        <strong id="confidence">0%</strong>
-                    </div>
-
-                    <div class="progress-track">
-                        <div id="confidenceBar" class="progress-fill"></div>
+                    <div id="modeMenu" class="mode-menu hidden">
+                        <button type="button" data-theme-choice="dark">🌙 Dark Mode</button>
+                        <button type="button" data-theme-choice="light">☀ Light Mode</button>
+                        <button type="button" data-theme-choice="system">⚙ System Mode</button>
                     </div>
                 </div>
 
-                <div class="detail-box">
-                    <span class="eyebrow">AI EXPLANATION</span>
-                    <p id="explanation"></p>
+                <button id="loginOpen" class="login-button" type="button">
+                    Log in
+                </button>
+
+                <button id="registerOpen" class="signup-button" type="button">
+                    Get Started
+                </button>
+
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <main class="container">
+
+            <section class="hero">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    AI INTELLIGENCE ENGINE ONLINE
                 </div>
 
-                <div class="detail-box">
-                    <span class="eyebrow">INFLUENTIAL TOKENS</span>
-                    <div id="tokens" class="token-container"></div>
-                </div>
+                <h1>
+                    Don't just read the news.
+                    <span>Understand it.</span>
+                </h1>
 
-                <div class="method-box">
-                    <span>Explainability Method</span>
-                    <strong id="method">--</strong>
-                </div>
-
-                <p class="disclaimer">
-                    Note: This system classifies news based on learned text patterns.
-                    Its prediction does not independently verify factual claims.
+                <p class="hero-description">
+                    Analyze news articles with AI-powered text classification
+                    and explainable machine learning.
                 </p>
 
             </section>
 
+            <!-- ANALYZER -->
+            <section class="card analyzer-card">
+
+                <div class="section-heading">
+                    <span class="eyebrow">INTELLIGENCE ENGINE / 01</span>
+                    <h2>Analyze News</h2>
+                    <p>Paste a news article below to analyze its writing patterns.</p>
+                </div>
+
+                <div class="input-container">
+
+                    <textarea
+                        id="newsText"
+                        placeholder="Paste your news article here..."
+                        maxlength="10000"
+                        aria-label="News article text"
+                    ></textarea>
+
+                    <div class="input-footer">
+                        <span>Minimum 20 characters</span>
+                        <span id="charCount">0 / 10000</span>
+                    </div>
+
+                </div>
+
+                <button id="checkButton" class="analyze-button" type="button">
+                    <span>Analyze News</span>
+                    <span class="button-arrow">↗</span>
+                </button>
+
+                <!-- ANALYSIS LOADER -->
+                <div id="loading" class="hidden loading-box">
+                    <div class="loader"></div>
+                    <p>Analyzing news patterns...</p>
+                    <span>AI ENGINE PROCESSING</span>
+                </div>
+
+                <!-- RESULT PANEL -->
+                <section id="result" class="hidden result-panel">
+
+                    <div class="result-header">
+                        <div>
+                            <span class="eyebrow">ANALYSIS COMPLETE</span>
+                            <h2>Prediction Report</h2>
+                        </div>
+                        <span class="report-icon">✦</span>
+                    </div>
+
+                    <div class="prediction-box">
+                        <div>
+                            <span class="eyebrow">CLASSIFICATION</span>
+                            <h3 id="prediction" class="prediction-value">--</h3>
+                        </div>
+                        <div class="result-symbol">◈</div>
+                    </div>
+
+                    <div class="confidence-section">
+
+                        <div class="confidence-heading">
+                            <span>Model Confidence</span>
+                            <strong id="confidence">0%</strong>
+                        </div>
+
+                        <div class="progress-track">
+                            <div id="confidenceBar" class="progress-fill"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="eyebrow">AI EXPLANATION</span>
+                        <p id="explanation"></p>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="eyebrow">INFLUENTIAL TOKENS</span>
+                        <div id="tokens" class="token-container"></div>
+                    </div>
+
+                    <div class="method-box">
+                        <span>Explainability Method</span>
+                        <strong id="method">--</strong>
+                    </div>
+
+                    <p class="disclaimer">
+                        AI estimate based on learned writing patterns.
+                        This system does not independently verify factual claims.
+                        Please verify with trusted sources.
+                    </p>
+
+                </section>
+
+            </section>
+
+            <!-- FEATURES -->
+            <section class="features-section">
+
+                <div class="feature-card">
+                    <span class="feature-icon">✧</span>
+                    <h3>AI Classification</h3>
+                    <p>DistilBERT-powered REAL/FAKE news style classification.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">◈</span>
+                    <h3>Explainable AI</h3>
+                    <p>LIME identifies influential words behind predictions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="feature-icon">⌁</span>
+                    <h3>Instant Analysis</h3>
+                    <p>Get prediction results and confidence scores.</p>
+                </div>
+
+            </section>
+
+            <footer>
+                <p>SMARTFACTCHECKBOT © 2026</p>
+                <span>BUILT WITH AI & MACHINE LEARNING</span>
+            </footer>
+
         </main>
 
-        <footer>
-            <p>SMARTFACTCHECKBOT © 2026</p>
-            <span>AI NEWS INTELLIGENCE SYSTEM</span>
-        </footer>
+    </div>
+
+    <!-- AUTHENTICATION MODAL -->
+    <div id="authModal" class="auth-modal hidden">
+
+        <div class="auth-backdrop" id="authBackdrop"></div>
+
+        <div class="auth-card">
+
+            <button id="authClose" class="auth-close" type="button"
+                aria-label="Close authentication">×</button>
+
+            <div class="auth-brand">SFB<span>.</span></div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginPanel">
+
+                <span class="eyebrow">WELCOME BACK</span>
+                <h2>Log in to your account</h2>
+                <p class="auth-description">
+                    Access your SmartFactCheckBot account.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">Email address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button class="auth-submit" type="submit">
+                        Log In
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <button id="showRegister" type="button">Create account</button>
+                </p>
+
+            </div>
+
+            <!-- REGISTRATION FORM -->
+            <div id="registerPanel" class="hidden">
+
+                <span class="eyebrow">JOIN SMARTFACTCHECKBOT</span>
+                <h2>Create your account</h2>
+                <p class="auth-description">
+                    Get started with AI-powered news analysis.
+                </p>
+
+                <form id="registerForm">
+
+                    <label for="registerName">Full name</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <label for="registerEmail">Email address</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="registerPassword">Password</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button class="auth-submit" type="submit">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button id="showLogin" type="button">Log in</button>
+                </p>
+
+            </div>
+
+            <p id="authMessage" class="auth-message" role="status"></p>
+
+        </div>
 
     </div>
 

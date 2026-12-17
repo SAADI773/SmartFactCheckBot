@@ -10,6 +10,10 @@ from app.config import APP_NAME, APP_VERSION, DEBUG
 from app.schemas import NewsRequest, NewsResponse
 from app.services.predictor import predict_news, load_prediction_model
 
+from starlette.middleware.sessions import SessionMiddleware
+
+from app.config import SECRET_KEY, SESSION_MAX_AGE
+from app.auth import router as auth_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -27,6 +31,18 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# Secure session middleware
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=SECRET_KEY,
+    session_cookie="sfb_session",
+    max_age=SESSION_MAX_AGE,
+    same_site="lax",
+    https_only=not DEBUG
+)
+
+# Authentication routes
+app.include_router(auth_router)
 
 # Static Files
 app.mount(
